@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1767589290961",
+    "name": "frank",
+    "email": "ruffruff4@gmail.com",
+    "message": "this is my message",
+    "timestamp": "2026-01-05T05:01:30.961Z",
+    "ipAddress": "::1",
+    "macAddress": "OjoxLU1vemlsbGEv",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "referer": "http://localhost:3000/opt4/contact.html",
+    "read": true,
+    "createdAt": "2026-01-05T05:01:30.961Z",
+    "readAt": "2026-01-05T05:01:56.459Z"
+  },
+  {
+    "id": "1767664283196",
+    "name": "Georgie",
+    "email": "GeorgieTheDog@gmailpups.com",
+    "message": "Can you get any more dog squishies?  I really like dogs.  They're the best.",
+    "timestamp": "2026-01-06T01:51:23.196Z",
+    "ipAddress": "::1",
+    "macAddress": "OjoxLU1vemlsbGEv",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "referer": "http://localhost:3000/opt4/contact.html",
+    "read": true,
+    "createdAt": "2026-01-06T01:51:23.196Z",
+    "readAt": "2026-01-06T02:01:21.193Z"
+  }
+]

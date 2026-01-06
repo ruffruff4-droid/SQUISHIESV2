@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Squishies and Stuff</title>
+  <meta name="description" content="Learn about the squishy-loving kid behind Squishies and Stuff!">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink: hsl(330, 85%, 70%);
+      --pink-dark: hsl(330, 85%, 55%);
+      --pink-light: hsl(330, 80%, 90%);
+      --turquoise: hsl(174, 72%, 56%);
+      --turquoise-dark: hsl(174, 72%, 45%);
+      --turquoise-light: hsl(174, 60%, 85%);
+      --bg-light: hsl(330, 50%, 98%);
+      --text-dark: hsl(330, 30%, 20%);
+      --text-muted: hsl(330, 20%, 50%);
+    }
+
+    * { font-family: 'Quicksand', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .nav-link, .btn { font-family: 'Fredoka', sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .navbar-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .navbar-brand .text-pink { color: var(--pink); }
+    .navbar-brand .text-turquoise { color: var(--turquoise); }
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link.active {
+      background: var(--pink-dark);
+      color: white !important;
+    }
+
+    .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--text-dark) !important;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Story Card */
+    .story-card {
+      background: white;
+      border-radius: 32px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .story-card .bg-circle-1 {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: var(--pink-light);
+      border-radius: 50%;
+      top: -40px;
+      right: -40px;
+      opacity: 0.5;
+    }
+    .story-card .bg-circle-2 {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      background: var(--turquoise-light);
+      border-radius: 50%;
+      bottom: -40px;
+      left: -40px;
+      opacity: 0.5;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      transform: translateY(-5px);
+    }
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.75rem;
+    }
+    .bg-pink-light { background: var(--pink-light); color: var(--pink-dark); }
+    .bg-turquoise-light { background: var(--turquoise-light); color: var(--turquoise-dark); }
+
+    /* Footer */
+    footer {
+      background: white;
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid hsl(330, 30%, 90%);
+    }
+    .footer-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--pink); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="text-pink">Squishies</span>
+        <span class="text-turquoise">&</span>
+        <span class="text-pink">Stuff</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container text-center position-relative" style="z-index: 10;">
+      <div class="header-badge">
+        <i class="bi bi-heart-fill" style="color: var(--pink);"></i>
+        <span>Our Story</span>
+      </div>
+      <h1 class="display-4 fw-bold mb-3"><span class="text-gradient">About Us</span></h1>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+        Learn about the squishy-loving kid behind this shop!
+      </p>
+    </div>
+    
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C300,100 600,20 900,60 C1050,80 1150,70 1200,60 L1200,120 L0,120 Z" fill="white"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          
+          <!-- Main Story Card -->
+          <div class="story-card mb-5">
+            <div class="bg-circle-1"></div>
+            <div class="bg-circle-2"></div>
+            <div class="position-relative" style="z-index: 10;">
+              <h2 class="text-center mb-4">Hi! I'm a <span class="text-gradient">Squishy Collector!</span></h2>
+              
+              <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">
+                Welcome to Squishies and Stuff! I'm 9 years old and I LOVE squishies more than anything! 
+                They're so soft and cute and fun to squeeze. I started this shop because I wanted to share 
+                my love of squishies with everyone!
+              </p>
+              
+              <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">
+                Every squishy in my shop is picked by me because I think they're super cute and extra squishy. 
+                I test them all to make sure they're the best quality for my customers. Some are slow rising, 
+                some are super stretchy, but they're ALL adorable!
+              </p>
+              
+              <p class="fs-5 text-muted mb-0" style="line-height: 1.8;">
+                Thank you SO much for visiting my shop! I hope you find a squishy friend that makes you happy! 💖
+              </p>
+            </div>
+          </div>
+
+          <!-- Features Grid -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="feature-card">
+                <div class="feature-icon bg-pink-light">
+                  <i class="bi bi-stars"></i>
+                </div>
+                <h3 class="h5 mb-2">Hand Picked</h3>
+                <p class="text-muted small mb-0">Every squishy is chosen with love and care!</p>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="feature-card">
+                <div class="feature-icon bg-turquoise-light">
+                  <i class="bi bi-star-fill"></i>
+                </div>
+                <h3 class="h5 mb-2">Quality Tested</h3>
+                <p class="text-muted small mb-0">I test all squishies to make sure they're perfect!</p>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="feature-card">
+                <div class="feature-icon bg-pink-light">
+                  <i class="bi bi-gift-fill"></i>
+                </div>
+                <h3 class="h5 mb-2">Cute Packaging</h3>
+                <p class="text-muted small mb-0">Each order comes wrapped with a surprise!</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="footer-brand mb-3">
+        <span style="color: var(--pink);">Squishies</span>
+        <span style="color: var(--turquoise);">&</span>
+        <span style="color: var(--pink);">Stuff</span>
+      </div>
+      <div class="footer-links mb-3">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="text-muted small mb-0">
+        © 2024 Squishies and Stuff. Made with <i class="bi bi-heart-fill text-danger"></i> by a 9-year-old entrepreneur
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

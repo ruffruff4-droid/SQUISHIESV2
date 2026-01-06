@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Squishies and Stuff</title>
+  <meta name="description" content="Have a question about our squishies? We'd love to hear from you!">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink: hsl(330, 85%, 70%);
+      --pink-dark: hsl(330, 85%, 55%);
+      --pink-light: hsl(330, 80%, 90%);
+      --turquoise: hsl(174, 72%, 56%);
+      --turquoise-dark: hsl(174, 72%, 45%);
+      --turquoise-light: hsl(174, 60%, 85%);
+      --bg-light: hsl(330, 50%, 98%);
+      --text-dark: hsl(330, 30%, 20%);
+      --text-muted: hsl(330, 20%, 50%);
+    }
+
+    * { font-family: 'Quicksand', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .nav-link, .btn, label { font-family: 'Fredoka', sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .navbar-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .navbar-brand .text-pink { color: var(--pink); }
+    .navbar-brand .text-turquoise { color: var(--turquoise); }
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .nav-link.active {
+      background: var(--pink-dark);
+      color: white !important;
+    }
+
+    .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--text-dark) !important;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: white;
+      border-radius: 32px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card .bg-circle-1 {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: var(--pink-light);
+      border-radius: 50%;
+      top: -40px;
+      right: -40px;
+      opacity: 0.5;
+    }
+    .contact-card .bg-circle-2 {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      background: var(--turquoise-light);
+      border-radius: 50%;
+      bottom: -40px;
+      left: -40px;
+      opacity: 0.5;
+    }
+
+    /* Form Styles */
+    .form-control {
+      border: 2px solid hsl(330, 30%, 90%);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      font-family: 'Quicksand', sans-serif;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(236, 121, 154, 0.15);
+    }
+    .form-label {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(236, 121, 154, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-submit:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(236, 121, 154, 0.4);
+      color: white;
+    }
+
+    /* Thank You State */
+    .thank-you {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .thank-you-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: white;
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid hsl(330, 30%, 90%);
+    }
+    .footer-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--pink); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="text-pink">Squishies</span>
+        <span class="text-turquoise">&</span>
+        <span class="text-pink">Stuff</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container text-center position-relative" style="z-index: 10;">
+      <div class="header-badge">
+        <i class="bi bi-chat-heart-fill" style="color: var(--pink);"></i>
+        <span>Get In Touch</span>
+      </div>
+      <h1 class="display-4 fw-bold mb-3"><span class="text-gradient">Contact Us</span></h1>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+        Have a question about our squishies? We'd love to hear from you!
+      </p>
+    </div>
+    
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C300,100 600,20 900,60 C1050,80 1150,70 1200,60 L1200,120 L0,120 Z" fill="white"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          
+          <div class="contact-card">
+            <div class="bg-circle-1"></div>
+            <div class="bg-circle-2"></div>
+            
+            <div class="position-relative" style="z-index: 10;">
+              
+              <!-- Form (shown by default) -->
+              <div id="contactForm">
+                <div class="text-center mb-4">
+                  <i class="bi bi-envelope-heart" style="font-size: 3rem; color: var(--pink);"></i>
+                  <h2 class="mt-3">Send Us a Message!</h2>
+                </div>
+                
+                <form onsubmit="handleSubmit(event)">
+                  <div class="mb-4">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="What's your name?" required>
+                  </div>
+                  
+                  <div class="mb-4">
+                    <label for="email" class="form-label">Your Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="your.email@example.com" required>
+                  </div>
+                  
+                  <div class="mb-4">
+                    <label for="message" class="form-label">Your Message</label>
+                    <textarea class="form-control" id="message" rows="5" placeholder="Tell us what you're thinking about..." required></textarea>
+                  </div>
+                  
+                  <button type="submit" class="btn btn-submit">
+                    <i class="bi bi-send-fill me-2"></i>Send Message
+                  </button>
+                </form>
+              </div>
+
+              <!-- Thank You (hidden by default) -->
+              <div id="thankYou" class="thank-you" style="display: none;">
+                <div class="thank-you-icon">
+                  <i class="bi bi-stars"></i>
+                </div>
+                <h2 class="mb-3"><span class="text-gradient">Thank You!</span></h2>
+                <p class="fs-5 text-muted">
+                  Your message has been sent! We'll get back to you super soon! 💖
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="footer-brand mb-3">
+        <span style="color: var(--pink);">Squishies</span>
+        <span style="color: var(--turquoise);">&</span>
+        <span style="color: var(--pink);">Stuff</span>
+      </div>
+      <div class="footer-links mb-3">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="text-muted small mb-0">
+        © 2024 Squishies and Stuff. Made with <i class="bi bi-heart-fill text-danger"></i> by a 9-year-old entrepreneur
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    async function handleSubmit(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      const submitButton = e.target.querySelector('button[type="submit"]');
+      const originalText = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Sending...';
+      
+      try {
+        const response = await fetch('/api/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, message })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          // Hide form, show thank you
+          document.getElementById('contactForm').style.display = 'none';
+          document.getElementById('thankYou').style.display = 'block';
+          
+          // Trigger confetti
+          confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.6 },
+            colors: ['#ec799a', '#4fd1c5', '#fbbf24', '#f9a8d4']
+          });
+          
+          // Play success sound
+          playSuccessSound();
+          
+          // Reset form
+          e.target.reset();
+        } else {
+          alert(data.error || 'Failed to send message. Please try again.');
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalText;
+        }
+      } catch (error) {
+        console.error('Error sending message:', error);
+        alert('Error sending message. Please try again.');
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalText;
+      }
+    }
+
+    function playSuccessSound() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+        oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.4);
+      } catch (e) { console.log('Audio not supported'); }
+    }
+  </script>
+</body>
+</html>

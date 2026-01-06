@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Squishies and Stuff</title>
+  <meta name="description" content="Admin panel for managing squishies products">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink: hsl(330, 85%, 70%);
+      --pink-dark: hsl(330, 85%, 55%);
+      --pink-light: hsl(330, 80%, 90%);
+      --turquoise: hsl(174, 72%, 56%);
+      --turquoise-dark: hsl(174, 72%, 45%);
+      --turquoise-light: hsl(174, 60%, 85%);
+      --bg-light: hsl(330, 50%, 98%);
+      --text-dark: hsl(330, 30%, 20%);
+      --text-muted: hsl(330, 20%, 50%);
+    }
+
+    * { font-family: 'Quicksand', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .nav-link, .btn { font-family: 'Fredoka', sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .navbar-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .navbar-brand .text-pink { color: var(--pink); }
+    .navbar-brand .text-turquoise { color: var(--turquoise); }
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .nav-link.active {
+      background: var(--pink-dark);
+      color: white !important;
+    }
+    .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--text-dark) !important;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Login Section */
+    .login-container {
+      max-width: 400px;
+      margin: 3rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      border-bottom: 2px solid var(--pink-light);
+      margin-bottom: 2rem;
+    }
+    .nav-tabs .nav-link {
+      border: none;
+      border-radius: 8px 8px 0 0;
+      margin-right: 0.25rem;
+      color: var(--text-muted);
+      padding: 0.75rem 1.5rem;
+    }
+    .nav-tabs .nav-link.active {
+      background: var(--pink-dark);
+      color: white;
+    }
+    .nav-tabs .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--text-dark);
+    }
+    .btn-logout {
+      background: var(--turquoise);
+      color: white;
+    }
+    .btn-logout:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--pink-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .table thead th {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .table thead th:hover {
+      background: var(--pink-light);
+    }
+    .table thead th.sortable::after {
+      content: ' ↕';
+      opacity: 0.5;
+      font-size: 0.8em;
+    }
+    .table thead th.sort-asc::after {
+      content: ' ↑';
+      opacity: 1;
+    }
+    .table thead th.sort-desc::after {
+      content: ' ↓';
+      opacity: 1;
+    }
+
+    /* Table */
+    .products-table-container {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      overflow-x: auto;
+    }
+    .table {
+      margin-bottom: 0;
+    }
+    .table thead th {
+      background: var(--bg-light);
+      border-bottom: 2px solid var(--pink-light);
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 1rem;
+    }
+    .table tbody td {
+      padding: 1rem;
+      vertical-align: middle;
+    }
+    .table tbody tr:hover {
+      background: var(--bg-light);
+    }
+    .table img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .btn-icon {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+    }
+    .btn-icon:hover {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+    }
+    .btn-icon.btn-edit:hover {
+      color: var(--turquoise);
+      background: var(--turquoise-light);
+    }
+    .btn-icon.btn-delete:hover {
+      color: #dc3545;
+      background: rgba(220, 53, 69, 0.1);
+    }
+    .reserved-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .reserved-pill .close-btn {
+      background: none;
+      border: none;
+      color: var(--pink-dark);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+    .reserved-pill .close-btn:hover {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 1050;
+      overflow-y: auto;
+      padding: 2rem 1rem;
+    }
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 1000px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: modalFadeIn 0.3s ease;
+      position: relative;
+    }
+    .modal-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-content::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+    .modal-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-header {
+      background: var(--pink);
+      padding: 1.5rem 2rem;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: rotate(90deg);
+    }
+    .modal-body {
+      padding: 2rem;
+    }
+    #productForm {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      #productForm {
+        grid-template-columns: 1fr;
+      }
+    }
+    .modal-image-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .modal-image-container {
+      width: 100%;
+      min-height: 300px;
+      max-height: 500px;
+      border: 2px solid var(--pink-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-light);
+      overflow: hidden;
+    }
+    .modal-image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .modal-form-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-content: start;
+    }
+    .modal-form-section .form-group {
+      margin-bottom: 1rem;
+    }
+    .modal-form-section .form-buttons {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--pink-light);
+    }
+    .modal-form-section {
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-form-section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-content: start;
+      flex: 1;
+    }
+    .squishiness-slider-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .squishiness-slider {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--pink-light);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .squishiness-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--pink);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .squishiness-slider::-webkit-slider-thumb:hover {
+      background: var(--pink-dark);
+      transform: scale(1.2);
+    }
+    .squishiness-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--pink);
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .squishiness-slider::-moz-range-thumb:hover {
+      background: var(--pink-dark);
+      transform: scale(1.2);
+    }
+    .squishiness-value {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--pink-dark);
+      font-size: 1.1rem;
+    }
+    .info-field {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--pink-light);
+      font-size: 0.9rem;
+    }
+    .info-field-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .info-field-value {
+      color: var(--text-dark);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group.compact {
+      margin-bottom: 0.75rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--pink-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .btn-update {
+      background: var(--pink);
+      color: white;
+    }
+    .btn-update:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .btn-cancel {
+      background: var(--turquoise);
+      color: white;
+    }
+    .btn-cancel:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #c82333;
+    }
+    .btn-secondary {
+      background: var(--text-muted);
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: var(--text-dark);
+    }
+
+    /* Alert */
+    .alert {
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Coming Soon */
+    .coming-soon {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+    .coming-soon i {
+      font-size: 4rem;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: white;
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid hsl(330, 30%, 90%);
+      margin-top: 4rem;
+    }
+    .footer-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--pink); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="text-pink">Squishies</span>
+        <span class="text-turquoise">&</span>
+        <span class="text-pink">Stuff</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container text-center position-relative" style="z-index: 10;">
+      <div class="header-badge">
+        <i class="bi bi-shield-lock text-warning"></i>
+        <span>Admin Panel</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="display-4 fw-bold mb-0"><span class="text-gradient">Product Management</span></h1>
+        <button class="btn btn-logout" id="headerLogoutBtn" onclick="logout()" style="display: none;">
+          <i class="bi bi-box-arrow-right me-2"></i>Logout
+        </button>
+      </div>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+        Manage your squishies inventory and settings
+      </p>
+    </div>
+    
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C300,100 600,20 900,60 C1050,80 1150,70 1200,60 L1200,120 L0,120 Z" fill="white"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Login Section -->
+  <div id="loginSection" class="container" style="display: none;">
+    <div class="login-container">
+      <h2 class="text-center mb-4">Admin Login</h2>
+      <div id="loginAlert"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" required placeholder="Enter admin password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Section -->
+  <div id="adminSection" class="container" style="display: none; margin-top: 4rem;">
+    <div id="alertContainer"></div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab">
+          <i class="bi bi-box-seam me-2"></i>Products
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages" type="button" role="tab">
+          <i class="bi bi-envelope me-2"></i>Messages
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="adminTabContent">
+      <!-- Products Tab -->
+      <div class="tab-pane fade show active" id="products" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+          <div class="search-container" style="flex: 1; max-width: 500px;">
+            <i class="bi bi-search text-muted"></i>
+            <input type="text" id="productSearch" class="search-input" placeholder="Search products..." oninput="filterProducts()">
+          </div>
+          <div>
+            <button class="btn btn-danger me-2" id="deleteSelectedBtn" onclick="deleteSelected()" style="display: none;">
+              <i class="bi bi-trash me-2"></i>Delete Selected
+            </button>
+            <button class="btn btn-primary" onclick="openAddProductModal()">
+              <i class="bi bi-plus-circle me-2"></i>Add Product
+            </button>
+          </div>
+        </div>
+
+        <div class="products-table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 40px;">
+                  <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                </th>
+                <th class="sortable" onclick="sortTable('image')">Image</th>
+                <th class="sortable" onclick="sortTable('name')">Name</th>
+                <th class="sortable" onclick="sortTable('price')">Price</th>
+                <th class="sortable" onclick="sortTable('status')">Status</th>
+                <th class="sortable" onclick="sortTable('reservedBy')">Reserved By</th>
+                <th class="sortable" onclick="sortTable('reservedAt')">Reserved Date/Time</th>
+                <th style="width: 120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr>
+                <td colspan="8" class="text-center">Loading products...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Messages Tab -->
+      <div class="tab-pane fade" id="messages" role="tabpanel">
+        <div class="products-table-container mt-4">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortMessagesTable('name')">From</th>
+                <th class="sortable" onclick="sortMessagesTable('timestamp')">Date Sent</th>
+                <th class="sortable" onclick="sortMessagesTable('message')">Message</th>
+                <th style="width: 120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTableBody">
+              <tr>
+                <td colspan="4" class="text-center">Loading messages...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Detail Modal -->
+  <div class="modal" id="messageModal">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">
+        <h2 id="messageModalTitle">Message Details</h2>
+        <button class="modal-close" onclick="closeMessageModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="messageDetails">
+          <!-- Message details will be populated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Product</h2>
+        <button class="modal-close" onclick="closeProductModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" enctype="multipart/form-data">
+          <input type="hidden" id="editProductId" name="id">
+          
+          <!-- Left Side: Name, Description, Image Section -->
+          <div class="modal-image-section">
+            <div class="form-group compact">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" name="name" required>
+            </div>
+            <div class="form-group compact">
+              <label for="productDescription">Description</label>
+              <textarea id="productDescription" name="description" rows="3"></textarea>
+            </div>
+            <div class="form-group compact">
+              <label for="productImage">Product Image <span id="imageRequired">*</span></label>
+              <input type="file" id="productImage" name="images" accept="image/*" onchange="handleImagePreview(event)">
+              <small class="text-muted" id="imageHelp">Leave empty to keep current image when editing</small>
+            </div>
+            <div class="modal-image-container" id="productImageContainer">
+              <span class="text-muted">No image selected</span>
+            </div>
+          </div>
+          
+          <!-- Right Side: Form Fields -->
+          <div class="modal-form-section">
+            <div class="modal-form-section-grid">
+              <div class="form-group">
+                <label for="productPrice">Price *</label>
+                <input type="number" id="productPrice" name="price" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="productStatus">Status</label>
+                <select id="productStatus" name="status">
+                  <option value="">Select Status</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="productColor">Color</label>
+                <select id="productColor" name="color">
+                  <option value="">Select Color</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="productSize">Size</label>
+                <select id="productSize" name="size">
+                  <option value="">Select Size</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="productShape">Shape</label>
+                <select id="productShape" name="shape">
+                  <option value="">Select Shape</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="productType">Type</label>
+                <select id="productType" name="type">
+                  <option value="">Select Type</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="productSquishiness">Squishiness (1-10)</label>
+                <div class="squishiness-slider-container">
+                  <input type="range" id="productSquishiness" name="squishiness" min="1" max="10" value="5" class="squishiness-slider" oninput="updateSquishinessValue(this.value)">
+                  <span class="squishiness-value" id="squishinessValue">5</span>
+                </div>
+              </div>
+              
+              <!-- Info Fields (Reserved By editable, Dates, etc.) -->
+              <div id="productInfoFields" style="display: none; grid-column: 1 / -1;">
+                <div class="form-group">
+                  <label for="productReservedBy">Reserved By</label>
+                  <input type="text" id="productReservedBy" name="reservedBy" placeholder="Enter name or leave empty to clear">
+                </div>
+                <div class="info-field">
+                  <span class="info-field-label">Reserved Date/Time:</span>
+                  <span class="info-field-value" id="infoReservedAt">-</span>
+                </div>
+                <div class="info-field">
+                  <span class="info-field-label">Created At:</span>
+                  <span class="info-field-value" id="infoCreatedAt">-</span>
+                </div>
+                <div class="info-field">
+                  <span class="info-field-label">Updated At:</span>
+                  <span class="info-field-value" id="infoUpdatedAt">-</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-buttons">
+              <button type="button" class="btn btn-cancel" onclick="closeProductModal()">Cancel</button>
+              <button type="submit" class="btn btn-update" id="submitButton">Add Product</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="footer-brand mb-3">
+        <span style="color: var(--pink);">Squishies</span>
+        <span style="color: var(--turquoise);">&</span>
+        <span style="color: var(--pink);">Stuff</span>
+      </div>
+      <div class="footer-links mb-3">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="text-muted small mb-0">
+        © 2024 Squishies and Stuff. Made with <i class="bi bi-heart-fill text-danger"></i> by a 9-year-old entrepreneur
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    let products = [];
+    let filteredProducts = [];
+    let selectedProducts = new Set();
+    let isEditMode = false;
+    let sortColumn = null;
+    let sortDirection = 'asc';
+    let referenceData = {
+      colors: [],
+      shapes: [],
+      types: [],
+      statuses: [],
+      sizes: []
+    };
+    let messages = [];
+    let filteredMessages = [];
+    let messageSortColumn = null;
+    let messageSortDirection = 'asc';
+
+    // Check authentication status on load
+    async function checkAuth() {
+      try {
+        const response = await fetch('/api/admin/status');
+        const data = await response.json();
+        if (data.authenticated) {
+          showAdminSection();
+          loadProducts();
+        } else {
+          document.getElementById('loginSection').style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Error checking auth:', error);
+        document.getElementById('loginSection').style.display = 'block';
+      }
+    }
+
+    // Login form handler
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('password').value;
+      
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAdminSection();
+          loadProducts();
+          document.getElementById('password').value = '';
+        } else {
+          showAlert('loginAlert', data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('loginAlert', 'Login failed: ' + error.message, 'error');
+      }
+    });
+
+    // Logout
+    async function logout() {
+      try {
+        await fetch('/api/admin/logout', {
+          method: 'POST',
+          credentials: 'include'
+        });
+        document.getElementById('loginSection').style.display = 'block';
+        document.getElementById('adminSection').style.display = 'none';
+        document.getElementById('headerLogoutBtn').style.display = 'none';
+        selectedProducts.clear();
+        isEditMode = false;
+        sortColumn = null;
+        sortDirection = 'asc';
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+    }
+
+    // Show admin section
+    function showAdminSection() {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('adminSection').style.display = 'block';
+      document.getElementById('headerLogoutBtn').style.display = 'block';
+      loadReferenceData();
+      loadMessages();
+    }
+
+    // Load reference data from CSV files
+    async function loadReferenceData() {
+      try {
+        const response = await fetch('/api/reference-data');
+        const data = await response.json();
+        
+        if (data.success && data.data) {
+          referenceData = data.data;
+          console.log('Reference data loaded:', referenceData);
+          // Don't populate dropdowns here - they'll be populated when modal opens
+        } else {
+          throw new Error('Invalid response format');
+        }
+      } catch (error) {
+        console.error('Error loading reference data:', error);
+        // Use fallback values
+        referenceData = {
+          colors: ['Red', 'Pink', 'Green', 'Multi-color', 'Yellow', 'Blue', 'Rainbow', 'Teal', 'Orange'],
+          shapes: ['Shape', 'Animal', 'Food'],
+          types: ['Squishy', 'Other'],
+          statuses: ['available', 'reserved', 'sold'],
+          sizes: ['Tiny', 'Small', 'Medium', 'Large']
+        };
+        console.log('Using fallback reference data:', referenceData);
+      }
+    }
+
+    // Populate dropdown options
+    function populateDropdowns() {
+      // Check if dropdowns exist (modal might not be open)
+      const colorSelect = document.getElementById('productColor');
+      const sizeSelect = document.getElementById('productSize');
+      const shapeSelect = document.getElementById('productShape');
+      const typeSelect = document.getElementById('productType');
+      const statusSelect = document.getElementById('productStatus');
+      
+      if (!colorSelect || !sizeSelect || !shapeSelect || !typeSelect || !statusSelect) {
+        // Dropdowns don't exist yet, skip population
+        return;
+      }
+      
+      // Store current values before clearing
+      const currentColor = colorSelect.value;
+      const currentSize = sizeSelect.value;
+      const currentShape = shapeSelect.value;
+      const currentType = typeSelect.value;
+      const currentStatus = statusSelect.value;
+      
+      // Populate colors
+      if (referenceData.colors && referenceData.colors.length > 0) {
+        colorSelect.innerHTML = '<option value="">Select Color</option>' + 
+          referenceData.colors.map(color => 
+            `<option value="${escapeHtml(color)}" ${currentColor === color ? 'selected' : ''}>${escapeHtml(color)}</option>`
+          ).join('');
+      } else {
+        colorSelect.innerHTML = '<option value="">Select Color</option>';
+      }
+      
+      // Populate sizes
+      if (referenceData.sizes && referenceData.sizes.length > 0) {
+        sizeSelect.innerHTML = '<option value="">Select Size</option>' + 
+          referenceData.sizes.map(size => 
+            `<option value="${escapeHtml(size)}" ${currentSize === size ? 'selected' : ''}>${escapeHtml(size)}</option>`
+          ).join('');
+      } else {
+        sizeSelect.innerHTML = '<option value="">Select Size</option>';
+      }
+      
+      // Populate shapes
+      if (referenceData.shapes && referenceData.shapes.length > 0) {
+        shapeSelect.innerHTML = '<option value="">Select Shape</option>' + 
+          referenceData.shapes.map(shape => 
+            `<option value="${escapeHtml(shape)}" ${currentShape === shape ? 'selected' : ''}>${escapeHtml(shape)}</option>`
+          ).join('');
+      } else {
+        shapeSelect.innerHTML = '<option value="">Select Shape</option>';
+      }
+      
+      // Populate types
+      if (referenceData.types && referenceData.types.length > 0) {
+        typeSelect.innerHTML = '<option value="">Select Type</option>' + 
+          referenceData.types.map(type => 
+            `<option value="${escapeHtml(type)}" ${currentType === type ? 'selected' : ''}>${escapeHtml(type)}</option>`
+          ).join('');
+      } else {
+        typeSelect.innerHTML = '<option value="">Select Type</option>';
+      }
+      
+      // Populate statuses
+      if (referenceData.statuses && referenceData.statuses.length > 0) {
+        statusSelect.innerHTML = '<option value="">Select Status</option>' + 
+          referenceData.statuses.map(status => 
+            `<option value="${escapeHtml(status)}" ${currentStatus === status ? 'selected' : ''}>${escapeHtml(status)}</option>`
+          ).join('');
+      } else {
+        statusSelect.innerHTML = '<option value="">Select Status</option>';
+      }
+    }
+
+    // Load products
+    async function loadProducts() {
+      try {
+        const response = await fetch('/api/products');
+        const data = await response.json();
+        
+        if (data.success) {
+          products = data.products;
+          filteredProducts = [...products];
+          renderProducts();
+        }
+      } catch (error) {
+        showAlert('alertContainer', 'Failed to load products: ' + error.message, 'error');
+      }
+    }
+
+    // Filter products based on search
+    function filterProducts() {
+      const searchTerm = document.getElementById('productSearch').value.toLowerCase().trim();
+      
+      if (!searchTerm) {
+        filteredProducts = [...products];
+      } else {
+        filteredProducts = products.filter(product => {
+          // Search in displayed fields
+          const nameMatch = (product.name || '').toLowerCase().includes(searchTerm);
+          const priceMatch = (product.price || 0).toString().includes(searchTerm);
+          const statusMatch = (product.status || '').toLowerCase().includes(searchTerm);
+          const reservedByMatch = (product.reservedBy || '').toLowerCase().includes(searchTerm);
+          const colorMatch = (product.color || '').toLowerCase().includes(searchTerm);
+          const sizeMatch = (product.size || '').toLowerCase().includes(searchTerm);
+          const typeMatch = (product.type || '').toLowerCase().includes(searchTerm);
+          const descriptionMatch = (product.description || '').toLowerCase().includes(searchTerm);
+          const squishinessMatch = (product.squishiness || 0).toString().includes(searchTerm);
+          
+          // Search in date fields
+          const reservedAtMatch = product.reservedAt ? formatLocalDateTime(product.reservedAt).toLowerCase().includes(searchTerm) : false;
+          const createdAtMatch = product.createdAt ? formatLocalDateTime(product.createdAt).toLowerCase().includes(searchTerm) : false;
+          const updatedAtMatch = product.updatedAt ? formatLocalDateTime(product.updatedAt).toLowerCase().includes(searchTerm) : false;
+          
+          return nameMatch || priceMatch || statusMatch || reservedByMatch || colorMatch || 
+                 sizeMatch || typeMatch || descriptionMatch || squishinessMatch || 
+                 reservedAtMatch || createdAtMatch || updatedAtMatch;
+        });
+      }
+      
+      // Apply current sort if any
+      if (sortColumn) {
+        applySort(sortColumn, sortDirection, false);
+      } else {
+        renderProducts();
+      }
+    }
+
+    // Sort table
+    function sortTable(column) {
+      if (sortColumn === column) {
+        // Toggle direction if clicking same column
+        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortColumn = column;
+        sortDirection = 'asc';
+      }
+      
+      applySort(column, sortDirection, true);
+    }
+
+    // Apply sorting
+    function applySort(column, direction, updateHeaders = true) {
+      filteredProducts.sort((a, b) => {
+        let aVal, bVal;
+        
+        switch(column) {
+          case 'name':
+            aVal = (a.name || '').toLowerCase();
+            bVal = (b.name || '').toLowerCase();
+            break;
+          case 'price':
+            aVal = parseFloat(a.price || 0);
+            bVal = parseFloat(b.price || 0);
+            break;
+          case 'status':
+            aVal = (a.status || '').toLowerCase();
+            bVal = (b.status || '').toLowerCase();
+            break;
+          case 'reservedBy':
+            aVal = (a.reservedBy || '').toLowerCase();
+            bVal = (b.reservedBy || '').toLowerCase();
+            break;
+          case 'reservedAt':
+            aVal = a.reservedAt ? new Date(a.reservedAt).getTime() : 0;
+            bVal = b.reservedAt ? new Date(b.reservedAt).getTime() : 0;
+            break;
+          case 'image':
+            aVal = (a.name || '').toLowerCase();
+            bVal = (b.name || '').toLowerCase();
+            break;
+          default:
+            return 0;
+        }
+        
+        if (aVal < bVal) return direction === 'asc' ? -1 : 1;
+        if (aVal > bVal) return direction === 'asc' ? 1 : -1;
+        return 0;
+      });
+      
+      if (updateHeaders) {
+        // Update header classes
+        document.querySelectorAll('.table thead th.sortable').forEach(th => {
+          th.classList.remove('sort-asc', 'sort-desc');
+        });
+        const header = document.querySelector(`.table thead th[onclick="sortTable('${column}')"]`);
+        if (header) {
+          header.classList.add(direction === 'asc' ? 'sort-asc' : 'sort-desc');
+        }
+      }
+      
+      renderProducts();
+    }
+
+    // Format date to local time
+    function formatLocalDateTime(dateString) {
+      if (!dateString) return '-';
+      try {
+        const date = new Date(dateString);
+        return date.toLocaleString();
+      } catch (e) {
+        return dateString;
+      }
+    }
+
+    // Render products table
+    function renderProducts() {
+      const tbody = document.getElementById('productsTableBody');
+      
+      if (filteredProducts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center">No products found. ' + 
+          (products.length === 0 ? 'Add your first product!' : 'Try a different search term.') + 
+          '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filteredProducts.map(product => {
+        const isSelected = selectedProducts.has(product.id);
+        const reservedDateTime = formatLocalDateTime(product.reservedAt);
+        
+        return `
+          <tr data-product-id="${product.id}">
+            <td>
+              <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelection(${product.id})">
+            </td>
+            <td>
+              ${product.thumbnailUrl ? 
+                `<img src="${product.thumbnailUrl}" alt="${product.name}" style="cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" onclick="openEditProductModal(${product.id})" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'60\\' height=\\'60\\'%3E%3Crect fill=\\'%23ddd\\' width=\\'60\\' height=\\'60\\'/%3E%3Ctext fill=\\'%23999\\' font-family=\\'sans-serif\\' font-size=\\'10\\' x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\' dy=\\'.3em\\'%3ENo Image%3C/text%3E%3C/svg%3E'">` :
+                `<div style="width: 60px; height: 60px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.75rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#ccc'" onmouseout="this.style.background='#ddd'" onclick="openEditProductModal(${product.id})">No Image</div>`
+              }
+            </td>
+            <td><span style="cursor: pointer; color: var(--pink); text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color='var(--pink-dark)'" onmouseout="this.style.color='var(--pink)'" onclick="openEditProductModal(${product.id})">${escapeHtml(product.name || '')}</span></td>
+            <td>$${(product.price || 0).toFixed(2)}</td>
+            <td>${escapeHtml(product.status || '')}</td>
+            <td>
+              ${product.reservedBy ? 
+                `<span class="reserved-pill">
+                   ${escapeHtml(product.reservedBy)}
+                   <button class="close-btn" onclick="removeReservation(${product.id})" title="Remove Reservation">
+                     <i class="bi bi-x"></i>
+                   </button>
+                 </span>` :
+                '<span class="text-muted">-</span>'
+              }
+            </td>
+            <td>${reservedDateTime}</td>
+            <td>
+              <button class="btn-icon btn-edit" onclick="openEditProductModal(${product.id})" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn-icon btn-delete" onclick="deleteProduct(${product.id})" title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      updateDeleteButton();
+    }
+
+    // Toggle selection
+    function toggleSelection(productId) {
+      if (selectedProducts.has(productId)) {
+        selectedProducts.delete(productId);
+      } else {
+        selectedProducts.add(productId);
+      }
+      renderProducts();
+    }
+
+    // Toggle select all
+    function toggleSelectAll() {
+      const selectAll = document.getElementById('selectAll').checked;
+      if (selectAll) {
+        filteredProducts.forEach(p => selectedProducts.add(p.id));
+      } else {
+        // Only clear selection for filtered products
+        filteredProducts.forEach(p => selectedProducts.delete(p.id));
+      }
+      renderProducts();
+    }
+
+    // Update delete button
+    function updateDeleteButton() {
+      const btn = document.getElementById('deleteSelectedBtn');
+      if (selectedProducts.size > 0) {
+        btn.style.display = 'block';
+        btn.innerHTML = `<i class="bi bi-trash me-2"></i>Delete Selected (${selectedProducts.size})`;
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+
+    // Update squishiness value display
+    function updateSquishinessValue(value) {
+      document.getElementById('squishinessValue').textContent = value;
+    }
+
+    // Handle image preview
+    function handleImagePreview(event) {
+      const file = event.target.files[0];
+      const container = document.getElementById('productImageContainer');
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          container.innerHTML = `<img src="${e.target.result}" alt="Product preview">`;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        // Show current product image if editing
+        const productId = document.getElementById('editProductId').value;
+        if (productId) {
+          const product = products.find(p => p.id == productId);
+          if (product && product.imageUrl) {
+            container.innerHTML = `<img src="${product.imageUrl}" alt="${product.name}">`;
+          } else {
+            container.innerHTML = '<span class="text-muted">No image selected</span>';
+          }
+        } else {
+          container.innerHTML = '<span class="text-muted">No image selected</span>';
+        }
+      }
+    }
+
+    // Open edit product modal
+    function openEditProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      isEditMode = true;
+      document.getElementById('modalTitle').textContent = 'Edit Product';
+      document.getElementById('submitButton').textContent = 'Update Product';
+      document.getElementById('editProductId').value = product.id;
+      document.getElementById('productName').value = product.name || '';
+      document.getElementById('productPrice').value = product.price || 0;
+      document.getElementById('productDescription').value = product.description || '';
+      document.getElementById('productImage').required = false;
+      document.getElementById('imageRequired').style.display = 'none';
+      document.getElementById('imageHelp').style.display = 'block';
+
+      // Set squishiness slider
+      const squishiness = product.squishiness || 5;
+      document.getElementById('productSquishiness').value = squishiness;
+      updateSquishinessValue(squishiness);
+
+      // Show product image
+      const imageContainer = document.getElementById('productImageContainer');
+      if (product.imageUrl) {
+        imageContainer.innerHTML = `<img src="${product.imageUrl}" alt="${product.name}">`;
+      } else {
+        imageContainer.innerHTML = '<span class="text-muted">No image available</span>';
+      }
+
+      // Show info fields
+      document.getElementById('productInfoFields').style.display = 'block';
+      document.getElementById('productReservedBy').value = product.reservedBy || '';
+      document.getElementById('infoReservedAt').textContent = formatLocalDateTime(product.reservedAt);
+      document.getElementById('infoCreatedAt').textContent = formatLocalDateTime(product.createdAt);
+      document.getElementById('infoUpdatedAt').textContent = formatLocalDateTime(product.updatedAt);
+
+      // Populate dropdowns first, then set values
+      populateDropdowns();
+      
+      // Set values after dropdowns are populated (use setTimeout to ensure dropdowns are populated)
+      setTimeout(() => {
+        document.getElementById('productColor').value = product.color || '';
+        document.getElementById('productSize').value = product.size || '';
+        // Map TYPE field to shape dropdown (since TYPE contains Shape/Animal/Food from shapes.csv)
+        // The TYPE field in products.csv corresponds to shapes.csv values
+        document.getElementById('productShape').value = product.type || '';
+        // Type dropdown from types.csv - currently not used in products, but available for future use
+        document.getElementById('productType').value = '';
+        document.getElementById('productStatus').value = product.status || '';
+      }, 100);
+
+      openProductModal();
+    }
+
+    // Remove reservation
+    async function removeReservation(productId) {
+      if (!confirm('Are you sure you want to remove this reservation?')) return;
+
+      const formData = new FormData();
+      formData.append('status', 'available');
+      formData.append('reservedBy', '');
+      formData.append('reservedAt', '');
+
+      try {
+        const response = await fetch(`/api/admin/products/${productId}`, {
+          method: 'PUT',
+          body: formData,
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAlert('alertContainer', 'Reservation removed successfully!', 'success');
+          loadProducts();
+        } else {
+          showAlert('alertContainer', 'Failed to remove reservation: ' + data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('alertContainer', 'Failed to remove reservation: ' + error.message, 'error');
+      }
+    }
+
+    // Delete product
+    async function deleteProduct(productId) {
+      if (!confirm('Are you sure you want to delete this product?')) return;
+
+      try {
+        const response = await fetch('/api/admin/products', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: [productId] }),
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAlert('alertContainer', 'Product deleted successfully!', 'success');
+          loadProducts();
+        } else {
+          showAlert('alertContainer', 'Failed to delete product: ' + data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('alertContainer', 'Failed to delete product: ' + error.message, 'error');
+      }
+    }
+
+    // Delete selected
+    async function deleteSelected() {
+      if (selectedProducts.size === 0) return;
+      if (!confirm(`Are you sure you want to delete ${selectedProducts.size} product(s)?`)) return;
+
+      try {
+        const response = await fetch('/api/admin/products', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: Array.from(selectedProducts) }),
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAlert('alertContainer', `${data.deletedCount} product(s) deleted successfully!`, 'success');
+          selectedProducts.clear();
+          loadProducts();
+        } else {
+          showAlert('alertContainer', 'Failed to delete products: ' + data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('alertContainer', 'Failed to delete products: ' + error.message, 'error');
+      }
+    }
+
+    // Open add product modal
+    function openAddProductModal() {
+      isEditMode = false;
+      document.getElementById('modalTitle').textContent = 'Add New Product';
+      document.getElementById('submitButton').textContent = 'Add Product';
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('productImage').required = true;
+      document.getElementById('imageRequired').style.display = 'inline';
+      document.getElementById('imageHelp').style.display = 'none';
+      
+      // Reset image container
+      document.getElementById('productImageContainer').innerHTML = '<span class="text-muted">No image selected</span>';
+      
+      // Reset squishiness slider
+      document.getElementById('productSquishiness').value = 5;
+      updateSquishinessValue(5);
+      
+      // Hide info fields for new products
+      document.getElementById('productInfoFields').style.display = 'none';
+      
+      // Populate dropdowns
+      populateDropdowns();
+      
+      openProductModal();
+    }
+
+    // Open product modal
+    function openProductModal() {
+      document.getElementById('productModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close product modal
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('show');
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      isEditMode = false;
+      document.body.style.overflow = '';
+    }
+
+    // Product form handler (for both add and edit)
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const productId = document.getElementById('editProductId').value;
+      
+      // Map shape field to type (since TYPE in products.csv contains Shape/Animal/Food from shapes.csv)
+      const shapeValue = formData.get('shape');
+      if (shapeValue) {
+        formData.set('type', shapeValue);
+        formData.delete('shape'); // Remove shape, use type instead
+      }
+      
+      // Handle reservedBy field - update reservedAt timestamp if reservedBy changed
+      const reservedBy = formData.get('reservedBy');
+      if (isEditMode) {
+        const product = products.find(p => p.id == productId);
+        const originalReservedBy = product ? (product.reservedBy || '') : '';
+        const newReservedBy = reservedBy ? reservedBy.trim() : '';
+        
+        // If reservedBy has changed
+        if (originalReservedBy !== newReservedBy) {
+          if (newReservedBy === '') {
+            // Clearing reservation
+            formData.set('reservedBy', '');
+            formData.set('reservedAt', '');
+            // Also update status if it was reserved
+            if (product && product.status === 'reserved') {
+              formData.set('status', 'available');
+            }
+          } else {
+            // Setting new reservation
+            formData.set('reservedBy', newReservedBy);
+            formData.set('reservedAt', new Date().toISOString());
+            // Update status to reserved if not already
+            if (product && product.status !== 'reserved') {
+              formData.set('status', 'reserved');
+            }
+          }
+        }
+      } else {
+        // For new products, if reservedBy is set, also set reservedAt
+        if (reservedBy && reservedBy.trim() !== '') {
+          formData.set('reservedBy', reservedBy.trim());
+          formData.set('reservedAt', new Date().toISOString());
+          formData.set('status', 'reserved');
+        }
+      }
+      
+      // If editing and no new image selected, remove the image field
+      if (isEditMode && !document.getElementById('productImage').files[0]) {
+        formData.delete('images');
+      }
+      
+      try {
+        const url = isEditMode 
+          ? `/api/admin/products/${productId}`
+          : '/api/admin/products';
+        const method = isEditMode ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          body: formData,
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAlert('alertContainer', isEditMode ? 'Product updated successfully!' : 'Product added successfully!', 'success');
+          closeProductModal();
+          loadProducts();
+        } else {
+          showAlert('alertContainer', `Failed to ${isEditMode ? 'update' : 'add'} product: ` + data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('alertContainer', `Failed to ${isEditMode ? 'update' : 'add'} product: ` + error.message, 'error');
+      }
+    });
+
+    // Show alert
+    function showAlert(containerId, message, type) {
+      const container = document.getElementById(containerId);
+      const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+      container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Close modal on outside click
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') {
+        closeProductModal();
+      }
+    });
+
+    // Load messages
+    async function loadMessages() {
+      try {
+        const response = await fetch('/api/admin/messages', {
+          credentials: 'include'
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+          messages = data.messages;
+          filteredMessages = [...messages];
+          renderMessages();
+        } else {
+          showAlert('alertContainer', 'Failed to load messages: ' + data.error, 'error');
+        }
+      } catch (error) {
+        console.error('Error loading messages:', error);
+        showAlert('alertContainer', 'Failed to load messages: ' + error.message, 'error');
+      }
+    }
+
+    // Render messages table
+    function renderMessages() {
+      const tbody = document.getElementById('messagesTableBody');
+      
+      if (filteredMessages.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center">No messages found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filteredMessages.map(msg => {
+        const dateSent = formatLocalDateTime(msg.timestamp);
+        const messagePreview = msg.message.length > 100 
+          ? escapeHtml(msg.message.substring(0, 100)) + '...' 
+          : escapeHtml(msg.message);
+        const isUnread = !msg.read;
+        
+        return `
+          <tr data-message-id="${msg.id}" ${isUnread ? 'style="font-weight: 600; background: var(--pink-light);"' : ''}>
+            <td>
+              ${isUnread ? '<span style="display: inline-block; width: 8px; height: 8px; background: var(--pink); border-radius: 50%; margin-right: 0.5rem;"></span>' : ''}
+              ${escapeHtml(msg.name || 'Unknown')}
+            </td>
+            <td>${dateSent}</td>
+            <td>${messagePreview}</td>
+            <td>
+              <button class="btn-icon btn-edit" onclick="viewMessage('${msg.id}')" title="View Details">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn-icon btn-delete" onclick="deleteMessage('${msg.id}')" title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Sort messages table
+    function sortMessagesTable(column) {
+      if (messageSortColumn === column) {
+        messageSortDirection = messageSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        messageSortColumn = column;
+        messageSortDirection = 'asc';
+      }
+      
+      filteredMessages.sort((a, b) => {
+        let aVal, bVal;
+        
+        switch(column) {
+          case 'name':
+            aVal = (a.name || '').toLowerCase();
+            bVal = (b.name || '').toLowerCase();
+            break;
+          case 'timestamp':
+            aVal = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+            bVal = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+            break;
+          case 'message':
+            aVal = (a.message || '').toLowerCase();
+            bVal = (b.message || '').toLowerCase();
+            break;
+          default:
+            return 0;
+        }
+        
+        if (aVal < bVal) return messageSortDirection === 'asc' ? -1 : 1;
+        if (aVal > bVal) return messageSortDirection === 'asc' ? 1 : -1;
+        return 0;
+      });
+      
+      // Update header classes
+      document.querySelectorAll('#messagesTableBody').forEach(() => {
+        // Update sort indicators if needed
+      });
+      
+      renderMessages();
+    }
+
+    // View message details
+    async function viewMessage(messageId) {
+      const message = messages.find(m => m.id === messageId);
+      if (!message) return;
+
+      // Mark as read if not already read
+      if (!message.read) {
+        try {
+          const response = await fetch(`/api/admin/messages/${messageId}/read`, {
+            method: 'PUT',
+            credentials: 'include'
+          });
+          const data = await response.json();
+          if (data.success) {
+            message.read = true;
+            message.readAt = data.message.readAt;
+            loadMessages(); // Refresh to update unread indicator
+          }
+        } catch (error) {
+          console.error('Error marking message as read:', error);
+        }
+      }
+
+      // Populate modal
+      const modal = document.getElementById('messageModal');
+      const detailsContainer = document.getElementById('messageDetails');
+      
+      detailsContainer.innerHTML = `
+        <div class="info-field">
+          <span class="info-field-label">From:</span>
+          <span class="info-field-value">${escapeHtml(message.name || 'Unknown')}</span>
+        </div>
+        <div class="info-field">
+          <span class="info-field-label">Email:</span>
+          <span class="info-field-value">${escapeHtml(message.email || 'N/A')}</span>
+        </div>
+        <div class="info-field">
+          <span class="info-field-label">Date Sent:</span>
+          <span class="info-field-value">${formatLocalDateTime(message.timestamp)}</span>
+        </div>
+        ${message.readAt ? `
+        <div class="info-field">
+          <span class="info-field-label">Read At:</span>
+          <span class="info-field-value">${formatLocalDateTime(message.readAt)}</span>
+        </div>
+        ` : ''}
+        <div class="info-field">
+          <span class="info-field-label">IP Address:</span>
+          <span class="info-field-value">${escapeHtml(message.ipAddress || 'N/A')}</span>
+        </div>
+        <div class="info-field">
+          <span class="info-field-label">MAC Address:</span>
+          <span class="info-field-value">${escapeHtml(message.macAddress || 'N/A')}</span>
+        </div>
+        <div class="info-field">
+          <span class="info-field-label">User Agent:</span>
+          <span class="info-field-value" style="font-size: 0.85rem;">${escapeHtml(message.userAgent || 'N/A')}</span>
+        </div>
+        <div class="info-field">
+          <span class="info-field-label">Referer:</span>
+          <span class="info-field-value">${escapeHtml(message.referer || 'N/A')}</span>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--pink-light);">
+          <div class="info-field-label" style="margin-bottom: 1rem;">Message:</div>
+          <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 12px; white-space: pre-wrap; line-height: 1.6;">
+            ${escapeHtml(message.message || 'No message content')}
+          </div>
+        </div>
+      `;
+      
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close message modal
+    function closeMessageModal() {
+      const modal = document.getElementById('messageModal');
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // Delete message
+    async function deleteMessage(messageId) {
+      if (!confirm('Are you sure you want to delete this message?')) return;
+
+      try {
+        const response = await fetch(`/api/admin/messages/${messageId}`, {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showAlert('alertContainer', 'Message deleted successfully!', 'success');
+          loadMessages();
+        } else {
+          showAlert('alertContainer', 'Failed to delete message: ' + data.error, 'error');
+        }
+      } catch (error) {
+        showAlert('alertContainer', 'Failed to delete message: ' + error.message, 'error');
+      }
+    }
+
+    // Close modal on outside click
+    document.getElementById('messageModal').addEventListener('click', (e) => {
+      if (e.target.id === 'messageModal') {
+        closeMessageModal();
+      }
+    });
+
+    // Initialize
+    checkAuth();
+  </script>
+</body>
+</html>
+

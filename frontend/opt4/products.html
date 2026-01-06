@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Squishies and Stuff</title>
+  <meta name="description" content="Browse our collection of super soft, super cute squishies! Each one is waiting for a loving home.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink: hsl(330, 85%, 70%);
+      --pink-dark: hsl(330, 85%, 55%);
+      --pink-light: hsl(330, 80%, 90%);
+      --turquoise: hsl(174, 72%, 56%);
+      --turquoise-dark: hsl(174, 72%, 45%);
+      --turquoise-light: hsl(174, 60%, 85%);
+      --bg-light: hsl(330, 50%, 98%);
+      --text-dark: hsl(330, 30%, 20%);
+      --text-muted: hsl(330, 20%, 50%);
+    }
+
+    * { font-family: 'Quicksand', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .nav-link, .btn { font-family: 'Fredoka', sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .navbar-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .navbar-brand .text-pink { color: var(--pink); }
+    .navbar-brand .text-turquoise { color: var(--turquoise); }
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    
+    .nav-link.active {
+      background: var(--pink-dark);
+      color: white !important;
+    }
+
+    .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--text-dark) !important;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Wave Divider */
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Products Grid */
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+    /* Wiggle Animation */
+    @keyframes wiggle {
+      0%, 100% { transform: translateY(-8px) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .product-card.wiggle:hover {
+      animation: wiggle 0.5s ease-in-out;
+    }
+    .product-image {
+      border-radius: 16px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-image .blob {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: blob 4s ease-in-out infinite;
+    }
+    .products-container {
+      min-height: 400px;
+    }
+    .loading-message {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+    .error-message {
+      text-align: center;
+      padding: 3rem;
+      color: #dc3545;
+    }
+
+    /* Product Modal */
+    .product-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 1050;
+      overflow-y: auto;
+      padding: 2rem 1rem;
+    }
+    .product-modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-modal-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 1000px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: modalFadeIn 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-modal-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .product-modal-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .product-modal-content::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+    .product-modal-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-ribbon {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      padding: 1rem 2rem;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .modal-ribbon::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+    }
+    .modal-ribbon-category {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: rotate(90deg);
+    }
+    .modal-content-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 400px;
+      max-height: calc(90vh - 80px);
+    }
+    @media (max-width: 768px) {
+      .modal-content-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+    .modal-image-container {
+      width: 100%;
+      min-height: 400px;
+      max-height: calc(90vh - 80px);
+      background: linear-gradient(135deg, var(--pink-light), var(--turquoise-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+    .modal-image-container img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    .modal-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      max-height: calc(90vh - 80px);
+    }
+    .modal-body::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-body::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .modal-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    .modal-description {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .modal-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 768px) {
+      .modal-details {
+        grid-template-columns: 1fr;
+      }
+    }
+    .modal-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .modal-detail-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    .modal-detail-value {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+    .squishiness-scale {
+      width: 100%;
+      height: 24px;
+      background: var(--bg-light);
+      border-radius: 50px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--pink-light);
+    }
+    .squishiness-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--turquoise));
+      border-radius: 50px;
+      transition: width 0.5s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+    .squishiness-fill::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid var(--turquoise);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+    .squishiness-text {
+      font-size: 0.75rem;
+      color: white;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .modal-price {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--turquoise);
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--pink-light), var(--turquoise-light));
+      border-radius: 16px;
+      margin-top: auto;
+    }
+    .modal-ribbon-title {
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      flex: 1;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .modal-ribbon-left,
+    .modal-ribbon-right {
+      display: flex;
+      align-items: center;
+      min-width: 120px;
+    }
+    .modal-ribbon-right {
+      justify-content: flex-end;
+    }
+    .btn-reserve {
+      background: linear-gradient(135deg, var(--pink), var(--turquoise));
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+    .btn-reserve:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    .btn-reserve:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-reserve.reserved {
+      background: linear-gradient(135deg, var(--text-muted), var(--text-muted));
+    }
+    .product-category {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 0.875rem;
+      border-radius: 50px;
+      margin-bottom: 0.5rem;
+    }
+    .product-name {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    .product-card:hover .product-name { color: var(--pink); }
+    .product-rating { color: #fbbf24; margin-bottom: 0.5rem; font-size: 0.875rem; }
+    .product-price {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--turquoise);
+    }
+
+    /* Color variations */
+    .bg-pink-turquoise { background: linear-gradient(135deg, var(--pink), var(--pink-dark)); }
+    .bg-pink-light { background: linear-gradient(135deg, var(--pink-dark), var(--pink-light)); }
+    .bg-turquoise { background: linear-gradient(135deg, var(--turquoise), var(--turquoise-light)); }
+    .bg-mixed { background: linear-gradient(135deg, var(--turquoise-light), var(--pink-light)); }
+    .bg-pink-turq { background: linear-gradient(135deg, var(--pink-dark), var(--turquoise)); }
+    .bg-galaxy { background: linear-gradient(135deg, var(--pink-light), var(--turquoise-light)); }
+    .bg-green { background: linear-gradient(135deg, var(--turquoise), var(--pink-dark)); }
+    .bg-bunny { background: linear-gradient(135deg, var(--pink), var(--turquoise-light)); }
+
+    /* Footer */
+    footer {
+      background: white;
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid hsl(330, 30%, 90%);
+    }
+    .footer-brand { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--pink); }
+
+    @keyframes blob {
+      0%, 100% { transform: scale(1) rotate(0deg); border-radius: 50%; }
+      50% { transform: scale(1.1) rotate(5deg); border-radius: 40% 60% 60% 40%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="text-pink">Squishies</span>
+        <span class="text-turquoise">&</span>
+        <span class="text-pink">Stuff</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container text-center position-relative" style="z-index: 10;">
+      <div class="header-badge">
+        <i class="bi bi-stars text-warning"></i>
+        <span>All Our Squishies</span>
+      </div>
+      <h1 class="display-4 fw-bold mb-3"><span class="text-gradient">Products</span></h1>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+        Browse our collection of super soft, super cute squishies! Each one is waiting for a loving home.
+      </p>
+    </div>
+    
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C300,100 600,20 900,60 C1050,80 1150,70 1200,60 L1200,120 L0,120 Z" fill="white"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 products-container" id="productsContainer">
+        <div class="col-12">
+          <div class="loading-message" id="loadingMessage">Loading products...</div>
+          <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Modal -->
+  <div class="product-modal" id="productModal">
+    <div class="product-modal-content">
+      <div class="modal-ribbon">
+        <div class="modal-ribbon-left">
+          <span class="modal-ribbon-category" id="modalCategory"></span>
+        </div>
+        <div class="modal-ribbon-title" id="modalTitleRibbon"></div>
+        <div class="modal-ribbon-right">
+          <button class="modal-close" onclick="closeProductModal()" aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-content-wrapper">
+        <div class="modal-image-container" id="modalImageContainer">
+          <img id="modalImage" src="" alt="Product image" />
+        </div>
+        <div class="modal-body">
+          <div>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-details" id="modalDetails"></div>
+          </div>
+          <div>
+            <div class="modal-price" id="modalPrice"></div>
+            <button class="btn-reserve" id="btnReserve" onclick="handleReserve()">Reserve This Squishy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="footer-brand mb-3">
+        <span style="color: var(--pink);">Squishies</span>
+        <span style="color: var(--turquoise);">&</span>
+        <span style="color: var(--pink);">Stuff</span>
+      </div>
+      <div class="footer-links mb-3">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="text-muted small mb-0">
+        © 2024 Squishies and Stuff. Made with <i class="bi bi-heart-fill text-danger"></i> by a 9-year-old entrepreneur
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    function triggerConfetti() {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ec799a', '#4fd1c5', '#fbbf24', '#f9a8d4']
+      });
+      playSquishSound();
+    }
+
+    function playSquishSound() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.15);
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.15);
+      } catch (e) { console.log('Audio not supported'); }
+    }
+
+    // Store products globally for modal access
+    let allProducts = [];
+
+    // Fetch products from API
+    async function fetchProducts() {
+      const container = document.getElementById('productsContainer');
+      const loadingMessage = document.getElementById('loadingMessage');
+      const errorMessage = document.getElementById('errorMessage');
+
+      try {
+        loadingMessage.style.display = 'block';
+        errorMessage.style.display = 'none';
+        container.innerHTML = '<div class="col-12"><div class="loading-message">Loading products...</div></div>';
+
+        const response = await fetch('/api/products');
+        const data = await response.json();
+
+        if (data.success && data.products) {
+          allProducts = data.products;
+          displayProducts(data.products);
+        } else {
+          showError(data.error || 'Failed to load products');
+        }
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        showError('Error loading products: ' + error.message);
+      } finally {
+        loadingMessage.style.display = 'none';
+      }
+    }
+
+    function displayProducts(products) {
+      const container = document.getElementById('productsContainer');
+      
+      if (products.length === 0) {
+        container.innerHTML = '<div class="col-12"><div class="loading-message">No products found.</div></div>';
+        return;
+      }
+
+      container.innerHTML = products.map(product => {
+        const imageUrl = product.thumbnailUrl || product.imageUrl || '';
+        const hasImage = imageUrl && imageUrl.trim() !== '';
+        const imageStyle = hasImage ? `style="background-image: url('${imageUrl}');"` : '';
+        const blobDiv = !hasImage ? '<div class="blob"></div>' : '';
+        
+        return `
+        <div class="col-6 col-lg-3">
+          <div class="product-card wiggle" onclick="showProductModal(${product.id})">
+            <div class="product-image" ${imageStyle}>
+              ${blobDiv}
+            </div>
+            <div class="text-center">
+              <span class="product-category">${escapeHtml(product.type || 'Uncategorized')}</span>
+              <h3 class="product-name">${escapeHtml(product.name || 'Untitled Product')}</h3>
+              <div class="product-rating">★★★★★</div>
+              <div class="product-price">$${(product.price || 0).toFixed(2)}</div>
+            </div>
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    function showError(message) {
+      const container = document.getElementById('productsContainer');
+      const errorMessage = document.getElementById('errorMessage');
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+      container.innerHTML = '';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Store current product ID for reserve function
+    let currentProductId = null;
+
+    // Show product modal
+    function showProductModal(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) return;
+
+      currentProductId = productId;
+
+      // Trigger confetti
+      triggerConfetti();
+
+      // Populate modal
+      const modal = document.getElementById('productModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalImageContainer = document.getElementById('modalImageContainer');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitleRibbon = document.getElementById('modalTitleRibbon');
+      const modalDescription = document.getElementById('modalDescription');
+      const modalDetails = document.getElementById('modalDetails');
+      const modalPrice = document.getElementById('modalPrice');
+      const btnReserve = document.getElementById('btnReserve');
+
+      // Set image (use full-size image)
+      const fullImageUrl = product.imageUrl || product.thumbnailUrl || '';
+      if (fullImageUrl && fullImageUrl.trim() !== '') {
+        modalImage.src = fullImageUrl;
+        modalImage.alt = escapeHtml(product.name || 'Product image');
+        modalImage.style.display = 'block';
+      } else {
+        modalImage.style.display = 'none';
+      }
+
+      // Set category and title in ribbon
+      modalCategory.textContent = product.type || 'Uncategorized';
+      modalTitleRibbon.textContent = product.name || 'Untitled Product';
+
+      // Set description
+      if (product.description) {
+        modalDescription.textContent = product.description;
+        modalDescription.style.display = 'block';
+      } else {
+        modalDescription.style.display = 'none';
+      }
+
+      // Set details
+      let detailsHTML = '';
+      
+      // Add type/category to details
+      if (product.type) {
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Type</div>
+            <div class="modal-detail-value">${escapeHtml(product.type)}</div>
+          </div>
+        `;
+      }
+      
+      if (product.color) {
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Color</div>
+            <div class="modal-detail-value">${escapeHtml(product.color)}</div>
+          </div>
+        `;
+      }
+      
+      if (product.size) {
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Size</div>
+            <div class="modal-detail-value">${escapeHtml(product.size)}</div>
+          </div>
+        `;
+      }
+      
+      if (product.squishiness !== undefined && product.squishiness !== null) {
+        const squishinessValue = parseInt(product.squishiness) || 0;
+        const squishinessPercent = Math.min(Math.max((squishinessValue / 10) * 100, 0), 100);
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Squishiness</div>
+            <div class="squishiness-scale">
+              <div class="squishiness-fill" style="width: ${squishinessPercent}%">
+                <span class="squishiness-text">${squishinessValue}/10</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      if (product.status) {
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Status</div>
+            <div class="modal-detail-value">${escapeHtml(product.status)}</div>
+          </div>
+        `;
+      }
+      
+      if (product.reservedBy) {
+        detailsHTML += `
+          <div class="modal-detail-item">
+            <div class="modal-detail-label">Reserved By</div>
+            <div class="modal-detail-value">${escapeHtml(product.reservedBy)}</div>
+          </div>
+        `;
+      }
+
+      if (detailsHTML) {
+        modalDetails.innerHTML = detailsHTML;
+        modalDetails.style.display = 'grid';
+      } else {
+        modalDetails.style.display = 'none';
+      }
+
+      // Set price
+      modalPrice.textContent = `$${(product.price || 0).toFixed(2)}`;
+
+      // Update reserve button
+      if (product.status === 'reserved') {
+        btnReserve.textContent = 'Already Reserved';
+        btnReserve.disabled = true;
+        btnReserve.classList.add('reserved');
+      } else {
+        btnReserve.textContent = 'Reserve This Squishy';
+        btnReserve.disabled = false;
+        btnReserve.classList.remove('reserved');
+      }
+
+      // Show modal
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Handle reserve button click
+    async function handleReserve() {
+      if (!currentProductId) return;
+
+      // Prompt for child's name
+      const childName = prompt('Enter your name to reserve this squishy:');
+      
+      if (!childName || childName.trim() === '') {
+        return;
+      }
+
+      const btnReserve = document.getElementById('btnReserve');
+      const originalText = btnReserve.textContent;
+      btnReserve.disabled = true;
+      btnReserve.textContent = 'Reserving...';
+
+      try {
+        const response = await fetch(`/api/products/${currentProductId}/reserve`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            reservedBy: childName.trim()
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Update the product in allProducts array
+          const productIndex = allProducts.findIndex(p => p.id === currentProductId);
+          if (productIndex !== -1) {
+            allProducts[productIndex] = data.product;
+          }
+
+          // Trigger confetti
+          triggerConfetti();
+
+          // Update button
+          btnReserve.textContent = 'Already Reserved';
+          btnReserve.classList.add('reserved');
+
+          // Refresh modal with updated product data
+          showProductModal(currentProductId);
+
+          alert(`Great! This squishy is now reserved for ${childName.trim()}.`);
+        } else {
+          alert(data.error || 'Failed to reserve product. Please try again.');
+          btnReserve.disabled = false;
+          btnReserve.textContent = originalText;
+        }
+      } catch (error) {
+        console.error('Error reserving product:', error);
+        alert('Error reserving product. Please try again.');
+        btnReserve.disabled = false;
+        btnReserve.textContent = originalText;
+      }
+    }
+
+    // Close product modal
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', (e) => {
+      const modal = document.getElementById('productModal');
+      if (e.target === modal) {
+        closeProductModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+      }
+    });
+
+    // Load products when page loads
+    document.addEventListener('DOMContentLoaded', fetchProducts);
+  </script>
+</body>
+</html>

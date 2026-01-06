@@ -1,0 +1,596 @@
+:root {
+  --pink: hsl(330, 85%, 70%);
+  --pink-dark: hsl(330, 85%, 55%);
+  --pink-light: hsl(330, 80%, 90%);
+  --turquoise: hsl(174, 72%, 56%);
+  --turquoise-dark: hsl(174, 72%, 45%);
+  --turquoise-light: hsl(174, 60%, 85%);
+  --bg-light: hsl(330, 50%, 98%);
+  --text-dark: hsl(330, 30%, 20%);
+  --text-muted: hsl(330, 20%, 50%);
+}
+
+* {
+  font-family: 'Quicksand', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .nav-link, .btn, label {
+  font-family: 'Fredoka', sans-serif;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.navbar-brand .text-pink {
+  color: var(--pink);
+}
+
+.navbar-brand .text-turquoise {
+  color: var(--turquoise);
+}
+
+.nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: white !important;
+}
+
+/* Header / Page Header */
+.page-header {
+  background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+  padding: 140px 0 80px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--pink), var(--turquoise));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero Section (index.html) */
+.hero {
+  background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+  padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  animation: bounce-soft 2s infinite;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Buttons */
+.btn-primary-custom {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 8px 25px rgba(236, 121, 154, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(236, 121, 154, 0.5);
+  color: white;
+}
+
+.btn-outline-custom {
+  background: white;
+  border: 2px solid var(--turquoise);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: var(--turquoise);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+  background: var(--turquoise);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Floating Decorations */
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 100px;
+  height: 100px;
+  background: var(--pink);
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 60px;
+  height: 60px;
+  background: var(--turquoise);
+  top: 20%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+.shape-3 {
+  width: 80px;
+  height: 80px;
+  background: var(--pink);
+  bottom: 30%;
+  left: 8%;
+  animation-delay: 2s;
+}
+
+.shape-4 {
+  width: 50px;
+  height: 50px;
+  background: var(--turquoise);
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+/* Wave Divider */
+.wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wave-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 60px;
+}
+
+/* Section Title */
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Product Cards */
+.product-card {
+  background: white;
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+  border-radius: 16px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.product-image .blob {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: blob 4s ease-in-out infinite;
+}
+
+.product-category {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 0.875rem;
+  border-radius: 50px;
+  margin-bottom: 0.5rem;
+}
+
+.product-name {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.product-card:hover .product-name {
+  color: var(--pink);
+}
+
+.product-rating {
+  color: #fbbf24;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.product-price {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--turquoise);
+}
+
+/* Product Color Variations */
+.bg-pink-turquoise {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+}
+
+.bg-pink-light {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-light));
+}
+
+.bg-turquoise {
+  background: linear-gradient(135deg, var(--turquoise), var(--turquoise-light));
+}
+
+.bg-mixed {
+  background: linear-gradient(135deg, var(--turquoise-light), var(--pink-light));
+}
+
+.bg-pink-turq {
+  background: linear-gradient(135deg, var(--pink-dark), var(--turquoise));
+}
+
+.bg-galaxy {
+  background: linear-gradient(135deg, var(--pink-light), var(--turquoise-light));
+}
+
+.bg-green {
+  background: linear-gradient(135deg, var(--turquoise), var(--pink-dark));
+}
+
+.bg-bunny {
+  background: linear-gradient(135deg, var(--pink), var(--turquoise-light));
+}
+
+.btn-add-cart {
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink), var(--turquoise));
+  border: none;
+  padding: 0.75rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-add-cart:hover {
+  transform: scale(1.05);
+  color: white;
+}
+
+/* Call to Action */
+.cta-section {
+  background: linear-gradient(135deg, hsl(330, 80%, 95%), hsl(174, 60%, 92%));
+  padding: 80px 0;
+}
+
+.cta-card {
+  background: white;
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--pink), var(--turquoise));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+  color: white;
+}
+
+/* Story Card (about.html) */
+.story-card {
+  background: white;
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.story-card .bg-circle-1 {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: var(--pink-light);
+  border-radius: 50%;
+  top: -40px;
+  right: -40px;
+  opacity: 0.5;
+}
+
+.story-card .bg-circle-2 {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  background: var(--turquoise-light);
+  border-radius: 50%;
+  bottom: -40px;
+  left: -40px;
+  opacity: 0.5;
+}
+
+/* Feature Cards (about.html) */
+.feature-card {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.75rem;
+}
+
+.bg-pink-light {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+}
+
+.bg-turquoise-light {
+  background: var(--turquoise-light);
+  color: var(--turquoise-dark);
+}
+
+/* Contact Card (contact.html) */
+.contact-card {
+  background: white;
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card .bg-circle-1 {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: var(--pink-light);
+  border-radius: 50%;
+  top: -40px;
+  right: -40px;
+  opacity: 0.5;
+}
+
+.contact-card .bg-circle-2 {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  background: var(--turquoise-light);
+  border-radius: 50%;
+  bottom: -40px;
+  left: -40px;
+  opacity: 0.5;
+}
+
+/* Form Styles (contact.html) */
+.form-control {
+  border: 2px solid hsl(330, 30%, 90%);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  font-family: 'Quicksand', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(236, 121, 154, 0.15);
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink), var(--turquoise));
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: white;
+  box-shadow: 0 10px 30px rgba(236, 121, 154, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(236, 121, 154, 0.4);
+  color: white;
+}
+
+/* Thank You State (contact.html) */
+.thank-you {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.thank-you-icon {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--pink), var(--turquoise));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2.5rem;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: white;
+  padding: 3rem 0 1.5rem;
+  border-top: 1px solid hsl(330, 30%, 90%);
+}
+
+.footer-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--pink);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.wiggle:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes blob {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    border-radius: 50%;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    border-radius: 40% 60% 60% 40%;
+  }
+}
+
